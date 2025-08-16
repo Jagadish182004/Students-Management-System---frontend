@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Student Management System</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <span class="navbar-brand fw-bold fs-3">
+                🎓 students Management system
+            </span>
+            <div class="navbar-nav flex-row gap-3">
+                <button class="nav-link btn btn-link text-decoration-none text-white fw-bold" 
+                        onclick="showTab('dashboard')" id="dashboard-tab">
+                    📊 Dashboard
+                </button>
+                <button class="nav-link btn btn-link text-decoration-none text-light" 
+                        onclick="showTab('students')" id="students-tab">
+                    👥 Students
+                </button>
+                <button class="nav-link btn btn-link text-decoration-none text-light" 
+                        onclick="showTab('add')" id="add-tab">
+                    ➕ Add Student
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        
+        <!-- Dashboard Tab -->
+        <div id="dashboard-content" class="tab-content active">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-lg bg-gradient text-white">
+                        <div class="card-body p-5 text-center">
+                            <h1 class="display-4 fw-bold mb-3">Welcome to Student Portal</h1>
+                            <p class="lead fs-5">Manage your students efficiently with our comprehensive system</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="display-1 text-primary mb-3">👨‍🎓</div>
+                            <h3 class="card-title text-primary fw-bold" id="total-students">0</h3>
+                            <p class="card-text text-muted">Total Students</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="display-1 text-success mb-3">✅</div>
+                            <h3 class="card-title text-success fw-bold" id="active-students">0</h3>
+                            <p class="card-text text-muted">Active Students</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="display-1 text-info mb-3">📚</div>
+                            <h3 class="card-title text-info fw-bold" id="total-courses">0</h3>
+                            <p class="card-text text-muted">Courses Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students List Tab -->
+        <div id="students-content" class="tab-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-dark fw-bold">Students Directory</h2>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            🔍
+                        </span>
+                        <input type="text" class="form-control border-start-0" 
+                               placeholder="Search students..." id="search-input">
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading-spinner" class="text-center py-5 d-none">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Loading student data...</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">Student ID</th>
+                                    <th scope="col" class="py-3">Name</th>
+                                    <th scope="col" class="py-3">Email</th>
+                                    <th scope="col" class="py-3">Course</th>
+                                    <th scope="col" class="py-3">Status</th>
+                                    <th scope="col" class="py-3">Contact</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Students data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="no-students" class="text-center py-5 d-none">
+                        <div class="display-1 text-muted mb-3">📝</div>
+                        <h4 class="text-muted">No students found</h4>
+                        <p class="text-muted">Try adjusting your search criteria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="add-content" class="tab-content">
+            <h2 class="text-dark fw-bold mb-4">Add New Student</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">Student Information</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label fw-semibold">
+                                        First Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" 
+                                           id="firstName" placeholder="Enter first name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label fw-semibold">
+                                        Last Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" 
+                                           id="lastName" placeholder="Enter last name" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label fw-semibold">
+                                        Email Address <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="email" class="form-control form-control-lg" 
+                                           id="email" placeholder="Enter email address" required>
+                                </div>
+                                <div class="col-md-8">
+                                    <label for="course" class="form-label fw-semibold">
+                                        Course <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select form-select-lg" id="course" required>
+                                        <option value="">Select a course</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Business Administration">Business Administration</option>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Medicine">Medicine</option>
+                                        <option value="Arts & Design">Arts & Design</option>
+                                        <option value="Psychology">Psychology</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Biology">Biology</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="status" class="form-label fw-semibold">Status</label>
+                                    <select class="form-select form-select-lg" id="status">
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Graduated">Graduated</option>
+                                        <option value="On Leave">On Leave</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg px-4" 
+                                        onclick="clearForm()">
+                                    Clear Form
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg px-4" 
+                                        onclick="addStudent()">
+                                    Add Student
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
